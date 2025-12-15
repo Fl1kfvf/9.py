@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="text-center mb-4">Регистрация</h1>
+        
+        {% if message %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endif %}
+        
+        <form action="" method="post">
+            {{ form.hidden_tag() }}
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.surname.label(class="form-label") }}
+                    {{ form.surname(class="form-control") }}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    {{ form.name.label(class="form-label") }}
+                    {{ form.name(class="form-control") }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                {{ form.age.label(class="form-label") }}
+                {{ form.age(class="form-control", type="number") }}
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.position.label(class="form-label") }}
+                    {{ form.position(class="form-control") }}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    {{ form.speciality.label(class="form-label") }}
+                    {{ form.speciality(class="form-control") }}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                {{ form.address.label(class="form-label") }}
+                {{ form.address(class="form-control") }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", type="email") }}
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    {{ form.password(class="form-control", type="password") }}
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    {{ form.password_again.label(class="form-label") }}
+                    {{ form.password_again(class="form-control", type="password") }}
+                </div>
+            </div>
+            
+            <div class="d-grid">
+                {{ form.submit(type="submit", class="btn btn-success") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

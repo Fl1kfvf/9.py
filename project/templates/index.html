@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Работы на Марсе</h1>
+    {% if current_user.is_authenticated %}
+        <a href="/add_job" class="btn btn-primary">Добавить работу</a>
+        <a href="/departments" class="btn btn-secondary ms-2">Департаменты</a>
+    {% endif %}
+</div>
+
+<div class="list-group">
+    {% for job in jobs %}
+        <div class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">
+                    <span class="badge bg-secondary">#{{ job.id }}</span>
+                    {{ job.job }}
+                </h5>
+                <small>
+                    {% if job.is_finished %}
+                        <span class="badge bg-success">Завершена</span>
+                    {% else %}
+                        <span class="badge bg-warning">В процессе</span>
+                    {% endif %}
+                </small>
+            </div>
+            
+            <p class="mb-1">
+                <strong>Тимлид:</strong> {{ job.team_leader_rel.surname }} {{ job.team_leader_rel.name }}<br>
+                <strong>Продолжительность:</strong> {{ job.work_size }} часов<br>
+                <strong>Участники:</strong> {{ job.collaborators }}<br>
+                <strong>Категории:</strong>
+                {% for cat in job.categories %}
+                    <span class="badge bg-info">{{ cat.name }}</span>
+                {% endfor %}
+            </p>
+            
+            <small>
+                <strong>Начало:</strong> {{ job.start_date.strftime('%d.%m.%Y') }}
+                {% if job.end_date %}
+                    | <strong>Окончание:</strong> {{ job.end_date.strftime('%d.%m.%Y') }}
+                {% endif %}
+            </small>
+            
+            {% if current_user.is_authenticated and (current_user.id == 1 or current_user.id == job.team_leader) %}
+                <div class="mt-2">
+                    <a href="/edit_job/{{ job.id }}" class="btn btn-sm btn-outline-primary">Изменить</a>
+                    <a href="/delete_job/{{ job.id }}" class="btn btn-sm btn-outline-danger" 
+                       onclick="return confirm('Вы уверены?')">Удалить</a>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">Работ пока нет</div>
+    {% endfor %}
+</div>
+{% endblock %}
